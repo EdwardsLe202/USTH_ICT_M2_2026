@@ -86,9 +86,10 @@ def split_train_test(
     X: pd.DataFrame, y: pd.Series
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     """Hold out 20% of the data while preserving class proportions."""
-    return train_test_split(
+    X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=y
     )
+    return X_train, X_test, y_train, y_test
 
 
 def main() -> None:
